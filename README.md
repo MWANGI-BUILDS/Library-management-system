@@ -10,10 +10,22 @@ This project includes a PostgreSQL-backed Prisma data layer for a library catalo
 4. Run `npm run db:generate` to generate the Prisma Client.
 5. Run `npm run db:seed` to insert or update the sample genres and books. The seed uses stable ISBNs and upserts, so rerunning it does not duplicate those catalog rows.
 6. Run `npm run db:studio` to inspect the data in Prisma Studio.
+7. Set `JWT_SECRET` in `api/.env` to a random secret of at least 32 characters. Do not commit this value.
+8. Start the API from `api/` with `npm run start:dev` (or build with `npm run build` and run with `npm start`).
 
 The connection string is intentionally a placeholder in the example file; provide database credentials through your local environment and do not commit them.
 If a Supabase direct connection is unreachable on an IPv4-only network, use the project's Session pooler URI instead.
 Store password hashes, never plaintext passwords, in `User.password`.
+The API requires Node.js 20 or newer. `POST /auth/register` creates a `PATRON` account; only a user whose role is set to `LIBRARIAN` can create, update, or delete books.
+
+## API endpoints
+
+- `POST /auth/register`, `POST /auth/login`, and authenticated `GET /users/profile`
+- `GET /books` (optional `genreId`, `search`, `page`, and `limit` query parameters), `GET /books/:id`
+- Librarian-only `POST /books`, `PATCH /books/:id`, and `DELETE /books/:id`
+- `GET /genres`, `GET /genres/:id`, `POST /genres`, `PATCH /genres/:id`, and `DELETE /genres/:id`
+
+Import `docs/postman_collection.json` into Postman for example requests.
 
 ## Schema Decisions
 
