@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { useReadingList } from "../context/ReadingListContext";
 
 const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/$/, "");
 
 export default function BookDetail() {
   const { id } = useParams();
+  const { books, addBook, removeBook } = useReadingList();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -42,6 +44,8 @@ export default function BookDetail() {
     </main>
   );
 
+  const isSaved = books.some((savedBook) => savedBook.id === book.id);
+
   return (
     <main className="detail-page">
       <Link className="back-link" to="/">&#8592; Back to catalog</Link>
@@ -54,6 +58,14 @@ export default function BookDetail() {
           <h1>{book.title}</h1>
           <p className="detail-author">by {book.author}</p>
           <p className="detail-description">{book.description}</p>
+          <button
+            className="primary-button detail-save-button"
+            type="button"
+            aria-pressed={isSaved}
+            onClick={() => isSaved ? removeBook(book.id) : addBook(book)}
+          >
+            {isSaved ? "Remove from reading list" : "Add to reading list"}
+          </button>
           <dl className="book-facts">
             {book.publishedYear && <div><dt>Published</dt><dd>{book.publishedYear}</dd></div>}
             {book.isbn && <div><dt>ISBN</dt><dd>{book.isbn}</dd></div>}
