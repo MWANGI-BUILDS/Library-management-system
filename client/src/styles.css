@@ -1,0 +1,96 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1f2933;
+  background: #f6f3ec;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+a { color: inherit; }
+
+main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.catalog-header h1 { margin: 6px 0 24px; font-family: Georgia, serif; font-size: clamp(2.2rem, 6vw, 4.5rem); }
+.eyebrow { margin: 0; color: #a64b2a; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+.catalog-controls {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 180px 150px;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+.catalog-controls label { display: grid; gap: 7px; color: #59636e; font-size: .88rem; font-weight: 700; }
+.catalog-controls input, .catalog-controls select {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #cfcabd;
+  border-radius: 8px;
+  background: white;
+  padding: 0 13px;
+  color: #1f2933;
+}
+.search-bar input { width: 100%; }
+.search-bar input:focus, .catalog-controls select:focus { outline: 3px solid rgba(166, 75, 42, .16); border-color: #a64b2a; }
+
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
+.book-card { overflow: hidden; border: 1px solid #ded9cd; border-radius: 10px; background: white; box-shadow: 0 5px 18px rgba(54, 45, 30, .05); }
+.book-card-link { display: block; height: 100%; text-decoration: none; }
+.book-cover {
+  height: 240px;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  background: linear-gradient(145deg, #315b50, #18352f);
+  color: white;
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+}
+.book-cover img, .detail-cover img { width: 100%; height: 100%; object-fit: cover; }
+.book-card-content { padding: 16px; }
+.book-card h2 { margin: 5px 0 7px; font-family: Georgia, serif; font-size: 1.15rem; line-height: 1.25; }
+.book-genre { margin: 0; color: #a64b2a; font-size: .75rem; font-weight: 800; text-transform: uppercase; }
+.book-author { margin: 0 0 12px; color: #69727c; }
+.available, .unavailable { margin: 0; font-size: .82rem; font-weight: 800; color: #27704d; }
+.unavailable { color: #9b3a33; }
+
+.state-message { width: 100%; padding: 32px; border: 1px solid #ded9cd; border-radius: 8px; text-align: center; background: white; }
+.state-message.error { border-color: #dfaaa4; color: #8e3029; }
+.skeleton { min-height: 360px; padding: 0; }
+.skeleton-cover { height: 240px; background: #e1ddd2; }
+.skeleton-line { height: 16px; margin: 22px 16px 10px; border-radius: 4px; background: #e1ddd2; }
+.skeleton-line.short { width: 55%; margin-top: 12px; }
+.back-link { display: inline-block; margin-bottom: 24px; color: #315b50; font-weight: 800; text-decoration: none; }
+.book-detail { display: grid; grid-template-columns: minmax(280px, 390px) 1fr; gap: 50px; }
+.detail-cover { min-height: 500px; display: grid; place-items: center; padding: 55px; border-radius: 10px; background: #315b50; color: white; text-align: center; font-family: Georgia, serif; font-size: 2rem; }
+.detail-content h1 { margin: 8px 0; font-family: Georgia, serif; font-size: clamp(2.2rem, 5vw, 4.2rem); }
+.detail-author { color: #69727c; font-size: 1.15rem; }
+.detail-description { max-width: 650px; line-height: 1.75; }
+.book-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.book-facts div { padding: 14px; border: 1px solid #ded9cd; border-radius: 8px; background: white; }
+.book-facts dt { color: #69727c; font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+.book-facts dd { margin: 5px 0 0; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 760px) {
+  main { width: min(100% - 28px, 1180px); padding-top: 28px; }
+  .catalog-controls { grid-template-columns: 1fr 1fr; }
+  .search-bar { grid-column: 1 / -1; }
+  .book-detail { grid-template-columns: 1fr; gap: 28px; }
+  .detail-cover { min-height: 380px; }
+}
+@media (max-width: 480px) {
+  .catalog-controls { grid-template-columns: 1fr; }
+  .search-bar { grid-column: auto; }
+  .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .book-cover { height: 190px; padding: 16px; }
+  .book-card-content { padding: 12px; }
+  .book-facts { grid-template-columns: 1fr; }
+}
