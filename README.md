@@ -24,6 +24,8 @@ The API requires Node.js 20 or newer. `POST /auth/register` creates a `PATRON` a
 - `GET /books` (optional `genreId`, `search`, `page`, and `limit` query parameters), `GET /books/:id`
 - Librarian-only `POST /books`, `PATCH /books/:id`, and `DELETE /books/:id`
 - `GET /genres`, `GET /genres/:id`, `POST /genres`, `PATCH /genres/:id`, and `DELETE /genres/:id`
+- Authenticated `POST /borrow-requests` with `{ "bookIds": [1, 2] }` creates one pending request per selected book with a 14-day loan period. Librarians can list requests with `GET /borrow-requests` and update a request with `PATCH /borrow-requests/:id`, setting `status` to `APPROVED`, `REJECTED`, or `RETURNED`. Returning a book computes its fine at one currency unit per overdue day.
+- `GET /bookings/spaces` lists reservable spaces. Authenticated patrons create bookings with `POST /bookings` using `spaceId`, `startAt`, and `endAt` ISO date-times; overlapping active bookings are rejected. Librarians can view bookings with `GET /bookings`.
 
 Import `docs/postman_collection.json` into Postman for example requests.
 
